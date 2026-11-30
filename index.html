@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Елементи інтерфейсу користувача</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: #222;
+            background: #f5f5f3;
+            font: 15px/1.55 Arial, sans-serif;
+        }
+
+        .wrap {
+            max-width: 940px;
+            margin: auto;
+            padding: 0 32px;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid #d4d4d0;
+        }
+
+        header .wrap {
+            padding-top: 30px;
+            padding-bottom: 26px;
+        }
+
+        h1 {
+            font-size: 30px;
+            line-height: 1.2;
+            margin: 0 0 9px;
+            font-weight: 600;
+        }
+
+        header p {
+            color: #555;
+            margin: 0;
+        }
+
+        main.wrap {
+            background: #fff;
+        }
+
+        .grid {
+            display: block;
+        }
+
+        .card {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 12px 44px;
+            padding: 24px 0;
+            border-bottom: 1px solid #deded9;
+            align-items: start;
+        }
+
+        .card:last-child {
+            border-bottom: none;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 7px;
+        }
+
+        .desc {
+            color: #444;
+            margin: 0;
+            max-width: 400px;
+        }
+
+        .demo {
+            min-width: 0;
+            padding: 3px 0;
+        }
+
+        .field {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        label.option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+
+        input[type=radio], input[type=checkbox] {
+            accent-color: #315d9b;
+            margin: 0;
+            width: 16px;
+            height: 16px;
+            flex: none;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        input[type=text], input[type=search], select {
+            border: 1px solid #aaa;
+            border-radius: 3px;
+            background: white;
+            color: #222;
+            padding: 7px 9px;
+            width: 100%;
+        }
+
+        button {
+            cursor: pointer;
+            border: 1px solid #aaa;
+            border-radius: 3px;
+            background: #f1f1ef;
+            color: #222;
+            padding: 7px 13px;
+        }
+
+        button:hover {
+            background: #e5e5e2;
+        }
+
+        #save {
+            background: #315d9b;
+            border-color: #315d9b;
+            color: white;
+        }
+
+        #save:hover {
+            background: #264b80;
+        }
+
+        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 2px solid #315d9b;
+            outline-offset: 2px;
+        }
+
+        .result {
+            font-size: 13px;
+            color: #666;
+            margin: 9px 0 0;
+            overflow-wrap: anywhere;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+            border-bottom: 1px solid #bbb;
+        }
+
+        .tabs button {
+            background: transparent;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            border-radius: 0;
+            padding: 7px 9px;
+        }
+
+        .tabs button[aria-selected=true] {
+            border-bottom-color: #315d9b;
+            color: #315d9b;
+            font-weight: 600;
+        }
+
+        .panel {
+            padding: 12px 0 0;
+            white-space: pre-line;
+        }
+
+        a {
+            color: #24558c;
+        }
+
+        .tip-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tip-btn {
+            width: 25px;
+            height: 25px;
+            padding: 0;
+            margin-left: 5px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .tip {
+            position: absolute;
+            z-index: 2;
+            right: 0;
+            top: calc(100% + 6px);
+            width: 190px;
+            max-width: 75vw;
+            background: #333;
+            color: white;
+            padding: 8px 10px;
+            border-radius: 3px;
+            font-size: 13px;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .tip-wrap:hover .tip, .tip-wrap:focus-within .tip, .tip-wrap.open .tip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .table-scroll {
+            overflow: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 300px;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 7px 9px;
+            border: 1px solid #d5d5d1;
+        }
+
+        th {
+            background: #eeeee9;
+        }
+
+        th button {
+            background: transparent;
+            color: inherit;
+            border: 0;
+            padding: 0;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        tbody tr:hover {
+            background: #f5f5f2;
+        }
+
+        .toolbar {
+            margin-bottom: 9px;
+        }
+
+        .status {
+            color: #28643c;
+        }
+
+        .status.wait {
+            color: #795521;
+        }
+
+        footer {
+            border-top: 1px solid #d4d4d0;
+            padding: 16px 0;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .wrap {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+            h1 {
+                font-size: 25px;
+            }
+            .card {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 20px 0;
+            }
+            .desc {
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <header>
+        <div class="wrap">
+            <h1>Елементи інтерфейсу користувача</h1>
+            <p>Приклади 10 UI-елементів, які зустрічаються на вебсторінках.</p>
+        </div>
+    </header>
+
+    <main class="wrap" id="elements">
+        <div class="grid">
+            <section class="card">
+                <div class="explanation">
+                    <h3>1. Radiobutton (Перемикач)</h3>
+                    <p class="desc">Використовується, коли з кількох варіантів потрібно вибрати один. Якщо вибрати іншу форму навчання, попередній вибір скасується.</p>
+                </div>
+                <div aria-labelledby="radio-label" class="demo" role="group">
+                    <span class="field" id="radio-label">Форма навчання</span>
+                    <label class="option"><input checked="" name="study" type="radio" value="Денна"/> Денна</label>
+                    <label class="option"><input name="study" type="radio" value="Заочна"/> Заочна</label>
+                    <label class="option"><input name="study" type="radio" value="Дистанційна"/> Дистанційна</label>
+                    <p aria-live="polite" class="result" id="radio-result">Обрано: Денна</p>
+                </div>
+            </section>
+            <section class="card">
+                <div class="explanation">
+                    <h3>2. Checkbox (Прапорець)</h3>
+                    <p class="desc">На відміну від перемикача, можна позначити кілька пунктів або не вибрати жодного. Наприклад, отримувати сповіщення і на пошту, і через SMS.</p>
+                </div>
+                <div aria-labelledby="check-label" class="demo" role="group">
+                    <span class="field" id="check-label">Сповіщення</span>
+                    <label class="option"><input checked="" name="notice" type="checkbox" value="Електронна пошта"/> Електронна пошта</label>
+                    <label class="option"><input name="notice" type="checkbox" value="SMS"/> SMS</label>
+                    <label class="option"><input name="notice" type="checkbox" value="Push-сповіщення"/> Push-сповіщення</label>
+                    <p aria-live="polite" class="result" id="check-result">Обрано: Електронна пошта</p>
+                </div>
+            </section>
+            <section class="card">
+                <div class="explanation">
+                    <h3>3. Text input (Текстове поле)</h3>
+                    <p class="desc">Поле, у яке можна вписати текст, наприклад ім’я або логін. У цьому прикладі під полем рахується кількість символів.</p>
+                </div>
+                <div class="demo">
+                    <label class="field" for="username">Ім'я користувача</label>
+                    <input id="username" maxlength="80" placeholder="Введіть ім'я" type="text"/>
+                    <p aria-live="polite" class="result" id="input-result">Кількість символів: 0</p>
+                </div>
+            </section>
+            <section class="card">
+                <div class="explanation">
+                    <h3>4. Tabs (Вкладки)</h3>
+                    <p class="desc">Вкладки потрібні, щоб розділити вміст на кілька частин. При натисканні змінюється лише вміст під вкладками, а не вся сторінка.</p>
+                </div>
+                <div class="demo">
+                    <div aria-label="Розділи профілю" class="tabs" role="tablist">
+                        <button aria-controls="tab-panel" aria-selected="true" data-content="Ім’я: Олександр&#10;Тип облікового запису: студент" id="tab-0" role="tab" type="button">Профіль</button>
+                        <button aria-controls="tab-panel" aria-selected="false" data-content="Мова: українська&#10;Сповіщення: увімкнені" id="tab-1" role="tab" tabindex="-1" type="button">Налаштування</button>
+                        <button aria-controls="tab-panel" aria-selected="false" data-content="Двофакторна автентифікація: вимкнена" id="tab-2" role="tab" tabindex="-1" type="button">Безпека</button>
+                    </div>
+                    <div aria-labelledby="tab-0" class="panel" id="tab-panel" role="tabpanel" tabindex="0">Ім’я: Олександр&#10;Тип облікового запису: студент</div>
+                </div>
+            </section>
+            <section class="card">
+                <div class="explanation">
+                    <h3>5. Button (Кнопка)</h3>
+                    <p class="desc">Кнопка виконує дію при натисканні. Наприклад, може надсилати форму або зберігати зміни. Тут вона збільшує лічильник на одиницю.</p>
+                </div>
+                <div class="demo">
+                    <button id="save" type="button">Натиснути</button>
+                    <p aria-live="polite" class="result" id="button-result">Кількість натискань: 0</p>
+                </div>
+            </section>
+            <section class="card">
+                <div class="explanation">
+                    <h3>6. Text label (Текстова мітка)</h3>
+                    <p class="desc">Підпис пояснює, що саме потрібно ввести в поле. Якщо натиснути на напис «Номер групи», курсор з’явиться у відповідному полі.</p>
+                </div>
+                <div class="demo">
+                    <label class="field example-label" for="group">Номер групи</label>
+                    <input id="group" placeholder="Наприклад, ІП-31" type="text"/>
+                </div>
+            </section>
+            <section class="card">
+                <div class="explanation">
+                    <h3>7. Link (Гіперпосилання)</h3>
+                    <p class="desc">Посилання веде на іншу сторінку або до певного місця на цій самій сторінці. У прикладі відкривається сайт із документацією для веброзробників.</p>
+                </div>
+                <div class="demo">
+                    <a href="https://developer.mozilla.org/" rel="noopener noreferrer" target="_blank">Документація MDN</a>
+                    <p class="result">Посилання відкривається в новій вкладці.</p>
+                </div>
+            </section>
+            <section class="card">
+                <div class="explanation">
+                    <h3>8. Tooltip (Спливна підказка)</h3>
+                    <p class="desc">Невелика підказка, яка з’являється при наведенні курсора на елемент. Так можна показати додаткову інформацію, не займаючи місце на сторінці.</p>
+                </div>
+                <div class="demo">
+                    <span>Вимоги до пароля</span><span class="tip-wrap"><button aria-describedby="tooltip" aria-label="Показати підказку" class="tip-btn" id="tip-button" type="button">?</button><span class="tip" id="tooltip" role="tooltip">Пароль має містити щонайменше 8 символів.</span></span>
+                    <p class="result">Наведіть курсор на знак питання або натисніть його.</p>
+                </div>
+            </section>
+            <section class="card">
+                <div class="explanation">
+                    <h3>9. Dropdown list (Розкривний список)</h3>
+                    <p class="desc">Список, з якого можна вибрати потрібний пункт. Зручний, коли варіантів багато і немає сенсу показувати їх усі одразу.</p>
+                </div>
+                <div class="demo">
+                    <label class="field" for="language">Мова інтерфейсу</label>
+                    <select id="language">
+                        <option>Українська</option>
+                        <option>Англійська</option>
+                        <option>Німецька</option>
+                        <option>Польська</option>
+                    </select>
+                    <p aria-live="polite" class="result" id="select-result">Обрано: Українська</p>
+                </div>
+            </section>
+            <section class="card">
+                <div class="explanation">
+                    <h3>10. Data grid (Таблиця даних)</h3>
+                    <p class="desc">Таблиця для роботи з даними. У цьому прикладі можна знайти завдання за назвою або відсортувати записи, натиснувши на заголовок стовпця.</p>
+                </div>
+                <div class="demo">
+                    <div class="toolbar">
+                        <input aria-label="Пошук у таблиці" id="search" placeholder="Пошук завдань" type="search"/>
+                    </div>
+                    <div class="table-scroll">
+                        <table aria-label="Приклади навчальних завдань">
+                            <thead>
+                                <tr>
+                                    <th aria-sort="ascending" scope="col"><button data-key="id" type="button">№ ↑</button></th>
+                                    <th scope="col"><button data-key="name" type="button">Завдання ↕</button></th>
+                                    <th scope="col"><button data-key="status" type="button">Статус ↕</button></th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                    <p aria-live="polite" class="result" id="table-result"></p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <a href="#top">На початок сторінки</a>
+        </div>
+    </footer>
+
+    <script>
+        // Radiobutton
+        const radioButtons = document.querySelectorAll('input[name="study"]');
+        const radioResult = document.getElementById('radio-result');
+
+        for (const radio of radioButtons) {
+            radio.addEventListener('change', function () {
+                radioResult.textContent = 'Обрано: ' + radio.value;
+            });
+        }
+
+        // Checkbox
+        const checkboxes = document.querySelectorAll('input[name="notice"]');
+        const checkResult = document.getElementById('check-result');
+
+        function updateCheckboxes() {
+            const selected = [];
+
+            for (const checkbox of checkboxes) {
+                if (checkbox.checked) {
+                    selected.push(checkbox.value);
+                }
+            }
+
+            checkResult.textContent = 'Обрано: ' + (selected.join(', ') || 'нічого');
+        }
+
+        for (const checkbox of checkboxes) {
+            checkbox.addEventListener('change', updateCheckboxes);
+        }
+
+        // Text input
+        const username = document.getElementById('username');
+        const inputResult = document.getElementById('input-result');
+
+        username.addEventListener('input', function () {
+            inputResult.textContent = 'Кількість символів: ' + Array.from(username.value).length;
+        });
+
+        // Tabs
+        const tabs = document.querySelectorAll('.tabs button');
+        const tabPanel = document.getElementById('tab-panel');
+
+        function showTab(activeTab) {
+            for (const tab of tabs) {
+                const active = tab === activeTab;
+                tab.setAttribute('aria-selected', active);
+                tab.tabIndex = active ? 0 : -1;
+            }
+
+            tabPanel.textContent = activeTab.dataset.content;
+            tabPanel.setAttribute('aria-labelledby', activeTab.id);
+        }
+
+        for (let i = 0; i < tabs.length; i++) {
+            tabs[i].addEventListener('click', function () {
+                showTab(tabs[i]);
+            });
+
+            tabs[i].addEventListener('keydown', function (event) {
+                let next;
+
+                switch (event.key) {
+                    case 'ArrowRight':
+                        next = (i + 1) % tabs.length;
+                        break;
+                    case 'ArrowLeft':
+                        next = (i + tabs.length - 1) % tabs.length;
+                        break;
+                    case 'Home':
+                        next = 0;
+                        break;
+                    case 'End':
+                        next = tabs.length - 1;
+                        break;
+                    default:
+                        return;
+                }
+
+                event.preventDefault();
+                showTab(tabs[next]);
+                tabs[next].focus();
+            });
+        }
+
+        // Button
+        let clicks = 0;
+        const buttonResult = document.getElementById('button-result');
+
+        document.getElementById('save').addEventListener('click', function () {
+            clicks++;
+            buttonResult.textContent = 'Кількість натискань: ' + clicks;
+        });
+
+        // Tooltip
+        const tipButton = document.getElementById('tip-button');
+        const tipWrap = tipButton.parentElement;
+
+        tipButton.addEventListener('click', function () {
+            tipWrap.classList.toggle('open');
+        });
+
+        document.addEventListener('click', function (event) {
+            if (!tipWrap.contains(event.target)) {
+                tipWrap.classList.remove('open');
+            }
+        });
+
+        tipButton.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                tipWrap.classList.remove('open');
+                tipButton.blur();
+            }
+        });
+
+        // Dropdown list
+        const language = document.getElementById('language');
+        const selectResult = document.getElementById('select-result');
+
+        language.addEventListener('change', function () {
+            selectResult.textContent = 'Обрано: ' + language.value;
+        });
+
+        // Data grid
+        const tasks = [
+            { id: 1, name: 'HTML', status: 'Виконано' },
+            { id: 2, name: 'CSS', status: 'Виконано' },
+            { id: 3, name: 'JavaScript', status: 'У процесі' },
+            { id: 4, name: 'Тестування', status: 'У процесі' }
+        ];
+
+        const searchInput = document.getElementById('search');
+        const tableBody = document.getElementById('rows');
+        const tableResult = document.getElementById('table-result');
+        const sortButtons = document.querySelectorAll('th button');
+        let sortKey = 'id';
+        let ascending = true;
+
+        function compareTasks(a, b) {
+            let result;
+            if (sortKey === 'id') {
+                result = a.id - b.id;
+            } else {
+                result = a[sortKey].localeCompare(b[sortKey], 'uk');
+            }
+            return ascending ? result : -result;
+        }
+
+        function updateTable() {
+            const query = searchInput.value.trim().toLocaleLowerCase('uk');
+            const visibleTasks = tasks.filter(function (task) {
+                // Шукаємо окремо за номером, назвою і статусом.
+                return String(task.id).includes(query) ||
+                    task.name.toLocaleLowerCase('uk').includes(query) ||
+                    task.status.toLocaleLowerCase('uk').includes(query);
+            });
+
+            visibleTasks.sort(compareTasks);
+            tableBody.textContent = '';
+
+            for (const task of visibleTasks) {
+                const row = tableBody.insertRow();
+                row.insertCell().textContent = task.id;
+                row.insertCell().textContent = task.name;
+
+                const status = document.createElement('span');
+                status.className = 'status';
+                if (task.status === 'У процесі') {
+                    status.classList.add('wait');
+                }
+                status.textContent = task.status;
+                row.insertCell().appendChild(status);
+            }
+
+            if (visibleTasks.length === 0) {
+                const cell = tableBody.insertRow().insertCell();
+                cell.colSpan = 3;
+                cell.textContent = 'Записів не знайдено';
+            }
+
+            tableResult.textContent = 'Показано записів: ' + visibleTasks.length + ' з ' + tasks.length;
+            updateSortButtons();
+        }
+
+        function updateSortButtons() {
+            for (const button of sortButtons) {
+                const heading = button.parentElement;
+                const name = button.textContent.slice(0, -2);
+                heading.removeAttribute('aria-sort');
+
+                if (button.dataset.key === sortKey) {
+                    heading.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+                    button.textContent = name + (ascending ? ' ↑' : ' ↓');
+                } else {
+                    button.textContent = name + ' ↕';
+                }
+            }
+        }
+
+        for (const button of sortButtons) {
+            button.addEventListener('click', function () {
+                if (sortKey === button.dataset.key) {
+                    ascending = !ascending;
+                } else {
+                    sortKey = button.dataset.key;
+                    ascending = true;
+                }
+                updateTable();
+            });
+        }
+
+        searchInput.addEventListener('input', updateTable);
+        updateTable();
+    </script>
+</body>
+</html>
